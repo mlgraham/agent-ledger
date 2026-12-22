@@ -1,5 +1,5 @@
 [project]
-name = "ledger-cli"
+name = "agent-ledger"
 version = "0.1.0"
 description = "Resumable agent state as dated, falsifiable Markdown that survives a change of host."
 requires-python = ">=3.11"

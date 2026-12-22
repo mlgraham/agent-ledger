@@ -1,4 +1,4 @@
-# CLAUDE.md — long-horizon-hack-2026
+# CLAUDE.md — agent-ledger
 
 Workspace for the **Long Horizon Agents Hackathon**, Friday 2026-09-25, AWS Builder Loft, San Francisco.
 Kickoff 11:00, submission window 11:30–16:30 PT, finalist demos 17:00, awards 19:00.
@@ -16,10 +16,12 @@ ledgers, gates, memory files and status board the PDF narrative draws on.
 
 ## What is public and what is not
 
-- The GitHub repo `mlgraham/long-horizon-hack-2026` is **public** and holds only the stub README until the
-  operator says to push. Everything else in this directory is local and unpushed on purpose.
-- Push only when the operator says so, and then push the whole working tree (the submission needs a public
-  repo with the real code and README).
+- The GitHub repo is `mlgraham/agent-ledger` (**public**), renamed from `mlgraham/long-horizon-hack-2026` on
+  2026-12-21. GitHub redirects the old URLs; never create a repo with the old name, or the redirect breaks.
+- Push only when the operator says so.
+- Historical records keep the old URL on purpose: `STATUS.md`, `docs/submission.md`, the one-pager and
+  `scripts/fill_submission.py` record what was submitted. `.ledger/id` stays `long-horizon-hack-2026-main` so
+  event rows already sent keep one id.
 - Keys go in `.env` (gitignored). Never commit a key. Needed today: Nimble, RawTree (replaced Tinybird at kickoff), Liquid AI (or a local
   model from Hugging Face), Black Forest Labs. AWS Bedrock was dropped: no account was available.
 
