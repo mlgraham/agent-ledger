@@ -21,7 +21,7 @@ The per-tick distiller runs locally on a Liquid model through Ollama:
 ollama pull hf.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF
 ```
 
-Copy `.env.example` to `.env` and fill in only the keys you have. Every sponsor integration is optional; the
+Copy `.env.example` to `.env` and fill in only the keys you have. Every integration is optional; the
 core runs on the standard library with no keys at all.
 
 ## Verbs
@@ -39,7 +39,7 @@ ledger tick "hacker news" --url https://news.ycombinator.com --distiller liquid
 ledger watch "hacker news" --url https://news.ycombinator.com --every 10m --ticks 6
 ledger sync                                            # backfill events to RawTree
 ledger board --open                                    # two tables, printed and written to .ledger/board.html
-ledger doctor                                          # one line per component: ledger files, each sponsor, claude, ollama
+ledger doctor                                          # one line per component: ledger files, each integration, claude, ollama
 ledger stats                                           # persisted / derived / discarded bytes for this ledger
 ```
 
@@ -85,14 +85,14 @@ over. `demo/run.sh` runs the whole sequence in a scratch repo.
 timestamped, rendered as a terminal, with a narration laid on the step times. The process, reusable for any
 scripted demo, is in `docs/video-process.md`; the narration text is `docs/demo-script.md`.
 
-## Sponsors
+## Integrations
 
 Each integration is switched on by one environment variable. Without it, the verb still works.
 
 ### RawTree
 
 Every verb mirrors its event row to one RawTree table, `ledger_events`, as it is: no schema step, the table is
-created on the first insert. Two SQL queries answer the judges' questions, "what changed in the last hour" and
+created on the first insert. Two SQL queries answer "what changed in the last hour" and
 the board (events, bytes discarded and tokens per kind and host); `ledger board` runs them and falls back to the
 local mirror without a key. `ledger sync` backfills and never sends a row twice. Details: `docs/rawtree.md`.
 Enabled by `RAWTREE_API_KEY` (optionally `RAWTREE_DATABASE`).
@@ -137,7 +137,7 @@ All six pre-registered gates passed on 2026-09-25:
 
 - **H1, core.** `ledger resume` on this repo: 30 lines, against a limit of 60. `tests/test_core.py`: 6 passed.
   Note, pause and resume touch only `.ledger/` files.
-- **H2, RawTree.** `ledger sync` posted 32 rows to the shared hackathon cluster; the last-hour query returned
+- **H2, RawTree.** `ledger sync` posted 32 rows to a shared RawTree cluster; the last-hour query returned
   5 rows; `ledger board` rendered from RawTree; `SELECT 1` answered in 0.2 s.
 - **H3, second host.** A task paused under Claude Code finished under a fresh headless `claude -p` session.
   The 24-line brief was its only context. It wrote 3 ledger notes and a correct 3-line file. Liquid 1.2B and
@@ -156,3 +156,11 @@ All six pre-registered gates passed on 2026-09-25:
 ```sh
 .venv/bin/python -m pytest -q
 ```
+
+## Background
+
+Started at the Long Horizon Agents Hackathon in San Francisco on 2026-09-25.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
